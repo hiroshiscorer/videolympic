@@ -24,8 +24,25 @@
                     @if(count($eventos))
                         <ul class="result-list color-coded">
                             @foreach($eventos as $evento)
-                                <li class="{{ $evento->Atleta->color }}">
-                                    <img src="/images/athletes/{{ $evento->Atleta->imagen ?? 'default.png' }}" alt="">
+                                <style>
+                                    .color-coded li.{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }} {
+                                        background-color: #{{ $evento->Atleta->Pais->colorA }};
+                                    }
+                                    .color-coded li.{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }} a {
+                                        border-color: #{{ $evento->Atleta->Pais->colorC }};
+                                        background-color: #{{ $evento->Atleta->Pais->colorC }}88;
+                                        color: #fff;
+                                    }
+                                    .color-coded li.{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }} a:hover {
+                                        box-shadow: 0 0 10px #000, 0 0 10px #{{ $evento->Atleta->Pais->colorC }} inset;
+                                        text-shadow: 0 0 2px #fff;
+                                    }
+                                    .color-coded li.{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }} p::before {
+                                        border-color: #{{ $evento->Atleta->Pais->colorB }};
+                                    }
+                                </style>
+                                <li class="{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }}">
+                                    <img src="/images/countries/{{ $evento->Atleta->Pais->imagen ?? 'default.png' }}" alt="">
                                     <p class="evento-nombre">{{ $evento->Atleta->nombre }} {{ $evento->Atleta->juego_id == $evento->Juego->id ? '*' : '' }}</p>
                                     {!! match ($juego->sorting) {
 											"intAsc", "intDesc" => '<p class="evento-resultado">'.number_format($evento->resultado).'</p>',

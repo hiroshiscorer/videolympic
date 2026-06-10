@@ -6,8 +6,25 @@
             <div class="row">
                 <div class="col-12">
                     <ul id="single-game-title" class="single-game color-coded">
-                        <li class="{{ $atleta->color }}">
-                            <img src="/images/athletes/{{ $atleta->imagen ?? "default.png" }}" alt="{{ $atleta->nombre }}">
+                        <style>
+                            .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} {
+                                background-color: #{{ $atleta->Pais->colorA }};
+                            }
+                            .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} a {
+                                border-color: #{{ $atleta->Pais->colorC }};
+                                background-color: #{{ $atleta->Pais->colorC }}88;
+                                color: #fff;
+                            }
+                            .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} a:hover {
+                                box-shadow: 0 0 10px #000, 0 0 10px #{{ $atleta->Pais->colorC }} inset;
+                                text-shadow: 0 0 2px #fff;
+                            }
+                            .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} p::before {
+                                border-color: #{{ $atleta->Pais->colorB }};
+                            }
+                        </style>
+                        <li class="{{ str_replace(" ", "_", $atleta->Pais->nombre) }}">
+                            <img src="/images/countries/{{ $atleta->Pais->imagen ?? "default.png" }}" alt="{{ $atleta->nombre }}">
                             <h2>{{ $atleta->nombre }} <span>{{ $atleta->integrantes }}</span></h2>
                             <p class="no-lines points-right">{{ $total_score }}<span class="no-margin">pts</span></p>
                         </li>

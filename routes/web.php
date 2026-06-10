@@ -51,4 +51,11 @@ Route::middleware('auth')->group(function() {
     Route::post('/update-juego', '\App\Http\Controllers\JuegoController@update');
     Route::post('/eliminar-juego', 'App\Http\Controllers\JuegoController@destroy');
 
+    Route::get('/nuevo-pais', '\App\Http\Controllers\PaisController@create')->name('nuevo-pais');
+    Route::post('/guardar-pais', '\App\Http\Controllers\PaisController@store');
+
+    Route::get('/editar-pais/{pais}', 'App\Http\Controllers\PaisController@edit')->name('/editar-pais');
+    Route::post('/update-pais', '\App\Http\Controllers\PaisController@update');
+    Route::post('/eliminar-pais', 'App\Http\Controllers\PaisController@destroy');
+
 });

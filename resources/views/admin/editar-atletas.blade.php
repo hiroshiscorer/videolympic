@@ -19,25 +19,19 @@
                             <input type="hidden" value="{{ $atleta->id }}" name="id">
                             <label for="atleta">Atleta</label>
                             <input id="atleta" type="text" name="nombre" maxlength="120" value="{{ $atleta->nombre }}" required>
-
+{{--
                             <label for="integrantes">Integrantes</label>
                             <input id="integrantes" value="{{ $atleta->integrantes }}" type="text" name="integrantes" maxlength="64">
 
                             <label for="imagen">Imagen</label>
                             <input name="imagen" value="{{ $atleta->imagen }}" type="text" id="imagen" maxlength="64">
-
-                            <label for="color">Color</label>
-                            <select id="color" name="color" required>
-                                <option value="">--- Selecciona Color ---</option>
-                                <option value="red">Red</option>
-                                <option value="orange">Orange</option>
-                                <option value="yellow">Yellow</option>
-                                <option value="green">Green</option>
-                                <option value="cyan">Cyan</option>
-                                <option value="blue">Blue</option>
-                                <option value="purple">Purple</option>
-                                <option value="magenta">Magenta</option>
-                                <option value="grey">Grey</option>
+--}}
+                            <label for="pais">País</label>
+                            <select id="pais" name="pais" required>
+                                <option value="">--- Selecciona País ---</option>
+                                @foreach($paises as $pais)
+                                    <option value="{{ $pais->id }}">{{ $pais->nombre }}</option>
+                                @endforeach
                             </select>
 
                             <hr>
@@ -45,7 +39,7 @@
                         </form>
                     </div>
                     <script>
-                        $('#color').val('{{ $atleta->color }}');
+                        $('#pais').val('{{ $atleta->Pais->id }}');
                     </script>
 
                 </div>

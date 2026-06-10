@@ -274,6 +274,7 @@
         left: 15px;
         top: -10px;
         width: 120px;
+        height: 120%;
     }
     .color-coded li p img {
         height: 100px;
@@ -321,6 +322,10 @@
         flex-direction: column;
         font-size: 60px;
     }
+    .color-coded li img {
+        height: 120%;
+    }
+
 }
 
 /* 0-767 */

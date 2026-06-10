@@ -10,8 +10,9 @@ class Atleta extends Model
 {
     use HasFactory;
 
-    public function Juego(): BelongsTo
+    public function Pais(): BelongsTo
     {
-        return $this->BelongsTo(Juego::class, 'juego_id');
+        return $this->BelongsTo(Pais::class, 'pais_id');
     }
+
 }

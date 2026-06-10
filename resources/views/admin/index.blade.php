@@ -36,6 +36,12 @@
                                 Nuevo Juego
                             </a>
                         </li>
+                        <li>
+                            <a href="nuevo-pais">
+                                <i class="fa fa-flag"></i>
+                                Nuevo País
+                            </a>
+                        </li>
                     </ul>
                     <hr class="mtop90">
                     <div class="row">
@@ -66,6 +72,22 @@
                                             @csrf
                                             <input type="hidden" name="id" value="{{ $juego->id }}">
                                             <button class="delete" type="submit" onclick="return confirm('Eliminar {!! $juego->nombre !!}?')">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </form>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div><div class="col-6">
+                            <h3>Editar Países</h3>
+                            <ul id="admin-pais-list" class="admin-home-list">
+                                @foreach($paises as $pais)
+                                    <li>
+                                        <a href="/editar-pais/{{ $pais->id }}"> {{ $pais->nombre }} <span>&nbsp; ({{ \App\Models\Atleta::where('pais_id', $pais->id)->get()->count() }})</span></a>
+                                        <form action="eliminar-pais" method="post">
+                                            @csrf
+                                            <input type="hidden" name="id" value="{{ $pais->id }}">
+                                            <button class="delete" type="submit" onclick="return confirm('Eliminar {!! $pais->nombre !!}?')">
                                                 <i class="fa fa-times"></i>
                                             </button>
                                         </form>

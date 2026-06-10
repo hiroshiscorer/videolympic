@@ -17,8 +17,9 @@ return new class extends Migration
             $table->string('integrantes', 64)->nullable();
             $table->string('imagen', 64)->nullable();
             $table->string('color', 64);
-            $table->bigInteger('juego_id')->unsigned()->nullable();
-            $table->foreign('juego_id')->references('id')->on('juegos');
+            $table->bigInteger('pais_id')->unsigned()->nullable();
+            $table->foreign('pais_id')->references('id')->on('pais');
+
             $table->timestamps();
         });
     }

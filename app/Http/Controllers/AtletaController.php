@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Atleta;
 use App\Models\Evento;
 use App\Models\Juego;
+use App\Models\Pais;
 use Illuminate\Http\Request;
 
 class AtletaController extends Controller
@@ -23,7 +24,8 @@ class AtletaController extends Controller
      */
     public function create()
     {
-        return view('admin.nuevo-atleta');
+        $paises = Pais::all();
+        return view('admin.nuevo-atleta', compact('paises'));
     }
 
     /**
@@ -34,9 +36,10 @@ class AtletaController extends Controller
 
         $atleta = new Atleta;
         $atleta->nombre = $request->nombre;
-        $atleta->integrantes = $request->integrantes;
-        $atleta->imagen = $request->imagen;
-        $atleta->color = $request->color;
+        // $atleta->integrantes = $request->integrantes;
+        // $atleta->imagen = $request->imagen;
+        $atleta->color = "";
+        $atleta->pais_id = $request->pais;
         $atleta->save();
 
         return redirect()
@@ -63,7 +66,8 @@ class AtletaController extends Controller
     public function edit($atleta)
     {
         $atleta = Atleta::where('nombre', $atleta)->first();
-        return view('admin.editar-atletas', compact('atleta'));
+        $paises = Pais::all();
+        return view('admin.editar-atletas', compact('atleta', 'paises'));
     }
 
     /**
@@ -73,9 +77,10 @@ class AtletaController extends Controller
     {
         $atleta = Atleta::where('id', $request->id)->first();
         $atleta->nombre = $request->nombre;
-        $atleta->integrantes = $request->integrantes;
-        $atleta->imagen = $request->imagen;
-        $atleta->color = $request->color;
+        // $atleta->integrantes = $request->integrantes;
+        // $atleta->imagen = $request->imagen;
+        $atleta->color = "";
+        $atleta->pais_id = $request->pais;
         $atleta->save();
 
         return redirect()
