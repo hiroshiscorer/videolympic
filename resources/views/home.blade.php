@@ -63,6 +63,9 @@
                         <style>
                             .color-coded li.{{ str_replace(" ", "_", $pais->nombre) }} {
                                 background-color: #{{ $pais->colorA }};
+                            @if($pais->colorA == "eaeaea")
+                                color: #000;
+                            @endif
                             }
                             .color-coded li.{{ str_replace(" ", "_", $pais->nombre) }} a {
                                 border-color: #{{ $pais->colorC }};
@@ -73,8 +76,8 @@
                                 box-shadow: 0 0 10px #000, 0 0 10px #{{ $pais->colorC }} inset;
                                 text-shadow: 0 0 2px #fff;
                             }
-                            .color-coded li.{{ str_replace(" ", "_", $pais->nombre) }} p::before {
-                                border-color: #{{ $pais->colorB }};
+                            .color-coded li.{{ str_replace(" ", "_", $pais->nombre) }} p::before, .color-coded li.{{ str_replace(" ", "_", $pais->nombre) }} h2::before {
+                                border-color: #{{ $pais->colorB }} !important;
                             }
                         </style>
                         <li class="{{ str_replace(" ", "_", $pais->nombre) }}">

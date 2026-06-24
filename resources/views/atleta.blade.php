@@ -9,6 +9,9 @@
                         <style>
                             .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} {
                                 background-color: #{{ $atleta->Pais->colorA }};
+                                @if($atleta->Pais->colorA == "eaeaea")
+                                color: #000;
+                                @endif
                             }
                             .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} a {
                                 border-color: #{{ $atleta->Pais->colorC }};
@@ -19,8 +22,8 @@
                                 box-shadow: 0 0 10px #000, 0 0 10px #{{ $atleta->Pais->colorC }} inset;
                                 text-shadow: 0 0 2px #fff;
                             }
-                            .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} p::before {
-                                border-color: #{{ $atleta->Pais->colorB }};
+                            .color-coded li.{{ str_replace(" ", "_", $atleta->Pais->nombre) }} ::before {
+                                border-color: #{{ $atleta->Pais->colorB }} !important;
                             }
                         </style>
                         <li class="{{ str_replace(" ", "_", $atleta->Pais->nombre) }}">

@@ -27,7 +27,10 @@
                                 <style>
                                     .color-coded li.{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }} {
                                         background-color: #{{ $evento->Atleta->Pais->colorA }};
-                                    }
+                                        @if($evento->Atleta->Pais->colorA == "eaeaea")
+                                        color: #000;
+                                        @endif
+                                        }
                                     .color-coded li.{{ str_replace(" ", "_", $evento->Atleta->Pais->nombre) }} a {
                                         border-color: #{{ $evento->Atleta->Pais->colorC }};
                                         background-color: #{{ $evento->Atleta->Pais->colorC }}88;
